@@ -1,0 +1,35 @@
+export const leads = [
+  [
+    "HM-1048",
+    "Marcus Lim",
+    "Condominium",
+    "Property Staging",
+    "Website",
+    "New",
+  ],
+  [
+    "HM-1047",
+    "Nur Aisyah",
+    "HDB",
+    "Property Makeover",
+    "Referral",
+    "Contacted",
+  ],
+  [
+    "HM-1046",
+    "Rachel Ong",
+    "Landed",
+    "Rental Preparation",
+    "WhatsApp",
+    "Consultation Booked",
+  ],
+  [
+    "HM-1045",
+    "David Koh",
+    "Condominium",
+    "Property Makeover",
+    "Website",
+    "Proposal Sent",
+  ],
+  ["HM-1044", "Michelle Tan", "HDB", "Property Staging", "Instagram", "Won"],
+];
