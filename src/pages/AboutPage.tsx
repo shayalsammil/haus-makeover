@@ -4,9 +4,9 @@ import Label from "../components/ui/Label";
 import PageHero from "../components/ui/PageHero";
 import Placeholder from "../components/ui/Placeholder";
 import SectionTitle from "../components/ui/SectionTitle";
-import type { PublicPage } from "../types";
+import { bookConsultation } from "../data/contact";
 
-function AboutPage({ go }: { go: (p: PublicPage) => void }) {
+function AboutPage() {
   return (
     <main>
       <PageHero
@@ -71,7 +71,7 @@ function AboutPage({ go }: { go: (p: PublicPage) => void }) {
       <section className="cta-block shell">
         <Label>Start a conversation</Label>
         <h2>Let’s see what your property could become.</h2>
-        <Button kind="light" onClick={() => go("contact")}>
+        <Button kind="light" onClick={bookConsultation}>
           Book a consultation <Icon name="arrow" />
         </Button>
       </section>

@@ -5,6 +5,7 @@ import Icon from "../components/ui/Icon";
 import Label from "../components/ui/Label";
 import Placeholder from "../components/ui/Placeholder";
 import SectionTitle from "../components/ui/SectionTitle";
+import { bookConsultation } from "../data/contact";
 import { services } from "../data/services";
 import type { PublicPage } from "../types";
 
@@ -24,11 +25,11 @@ function Home({ go }: { go: (p: PublicPage) => void }) {
             owners, agents and investors.
           </p>
           <div className="button-row">
-            <Button onClick={() => go("contact")}>
+            <Button onClick={() => bookConsultation()}>
               Book a consultation <Icon name="arrow" />
             </Button>
-            <Button kind="secondary" onClick={() => go("projects")}>
-              Explore sample projects
+            <Button kind="secondary" onClick={() => go("properties")}>
+              Explore properties
             </Button>
           </div>
         </div>
@@ -90,7 +91,7 @@ function Home({ go }: { go: (p: PublicPage) => void }) {
                   <dd>Makeover + staging</dd>
                 </div>
               </dl>
-              <Button kind="light" onClick={() => go("projects")}>
+              <Button kind="light" onClick={() => go("properties")}>
                 View case study
               </Button>
             </div>
@@ -144,7 +145,7 @@ function Home({ go }: { go: (p: PublicPage) => void }) {
           </ul>
         </div>
       </section>
-      <Faq go={go} />
+      <Faq />
     </>
   );
 }

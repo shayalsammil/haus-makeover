@@ -1,10 +1,8 @@
 import { useState } from "react";
-import Button from "./ui/Button";
 import Icon from "./ui/Icon";
 import SectionTitle from "./ui/SectionTitle";
-import type { PublicPage } from "../types";
 
-function Faq({ go }: { go: (p: PublicPage) => void }) {
+function Faq() {
   const [open, setOpen] = useState(0);
   const faqs = [
     [
@@ -17,7 +15,7 @@ function Faq({ go }: { go: (p: PublicPage) => void }) {
     ],
     [
       "How quickly can you start?",
-      "Timelines vary by scope and availability. Share your preferred date in the consultation form.",
+      "Timelines vary by scope and availability. Let us know your preferred date when you get in touch.",
     ],
   ];
   return (
@@ -37,9 +35,6 @@ function Faq({ go }: { go: (p: PublicPage) => void }) {
           </div>
         ))}
       </div>
-      <Button kind="ghost" onClick={() => go("resources")}>
-        View all FAQs <Icon name="arrow" />
-      </Button>
     </section>
   );
 }

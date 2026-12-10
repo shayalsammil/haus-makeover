@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { bookConsultation } from "../../data/contact";
 import Button from "../ui/Button";
 import Icon from "../ui/Icon";
 import Logo from "../ui/Logo";
@@ -15,9 +16,8 @@ function Header({
   const links: [PublicPage, string][] = [
     ["home", "Home"],
     ["services", "Services"],
-    ["projects", "Projects"],
+    ["properties", "Properties"],
     ["about", "About"],
-    ["resources", "Resources"],
   ];
   useEffect(() => {
     if (!open) return;
@@ -57,7 +57,7 @@ function Header({
           ))}
           <Button
             onClick={() => {
-              go("contact");
+              bookConsultation();
               setOpen(false);
             }}
           >

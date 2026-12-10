@@ -6,7 +6,7 @@ import Label from "../components/ui/Label";
 import PageHero from "../components/ui/PageHero";
 import Placeholder from "../components/ui/Placeholder";
 
-function ProjectsPage() {
+function PropertiesPage() {
   const filters = [
     "All",
     "HDB",
@@ -30,7 +30,7 @@ function ProjectsPage() {
   return (
     <main>
       <PageHero
-        label="Project library"
+        label="Properties"
         title="Spaces prepared with purpose."
         copy="Explore representative project scenarios. All examples and outcomes are clearly marked as sample data."
       />
@@ -119,4 +119,4 @@ function ProjectsPage() {
   );
 }
 
-export default ProjectsPage;
+export default PropertiesPage;

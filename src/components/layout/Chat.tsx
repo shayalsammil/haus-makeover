@@ -1,8 +1,8 @@
 import { useState } from "react";
 import Icon from "../ui/Icon";
-import type { PublicPage } from "../../types";
+import { bookConsultation } from "../../data/contact";
 
-function Chat({ go }: { go: (p: PublicPage) => void }) {
+function Chat() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<string[]>([
     "Hi, I’m the Haus demo assistant. What can I help with?",
@@ -69,14 +69,7 @@ function Chat({ go }: { go: (p: PublicPage) => void }) {
             <button onClick={() => window.alert("Demo: opening WhatsApp.")}>
               WhatsApp
             </button>
-            <button
-              onClick={() => {
-                go("contact");
-                setOpen(false);
-              }}
-            >
-              Enquiry form
-            </button>
+            <button onClick={bookConsultation}>Email us</button>
           </div>
         </div>
       )}

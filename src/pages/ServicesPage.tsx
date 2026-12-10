@@ -4,9 +4,9 @@ import Icon from "../components/ui/Icon";
 import Label from "../components/ui/Label";
 import PageHero from "../components/ui/PageHero";
 import { services } from "../data/services";
-import type { PublicPage } from "../types";
+import { bookConsultation } from "../data/contact";
 
-function ServicesPage({ go }: { go: (p: PublicPage) => void }) {
+function ServicesPage() {
   const [selected, setSelected] = useState(0);
   const s = services[selected];
   return (
@@ -63,7 +63,7 @@ function ServicesPage({ go }: { go: (p: PublicPage) => void }) {
             Every property is different. Scope and timeline are confirmed after
             consultation. No pricing is displayed online.
           </div>
-          <Button onClick={() => go("contact")}>
+          <Button onClick={bookConsultation}>
             Enquire about {s[0].toLowerCase()} <Icon name="arrow" />
           </Button>
         </div>

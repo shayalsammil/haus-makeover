@@ -218,7 +218,7 @@ blockquote { margin: 24px 0; font: 400 32px/1.3 var(--serif); }
 footer { background: #0d3f4a; color: white; padding-top: 65px; }
 footer .logo-mark { background: white; color: var(--teal); }
 footer .logo-name b, footer .eyebrow { color: var(--pale); }
-.footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 50px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; }
 .footer-grid > div { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .footer-grid p { color: var(--pale); max-width: 290px; font-size: 14px; margin-top: 12px; }
 .footer-grid button { border: 0; background: none; padding: 2px 0; color: white; font-size: 14px; cursor: pointer; }
