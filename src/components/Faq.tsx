@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Icon from "./ui/Icon";
 import SectionTitle from "./ui/SectionTitle";
 
 function Faq() {
@@ -27,9 +26,12 @@ function Faq() {
       <div className="faq-list">
         {faqs.map((x, i) => (
           <div className="faq" key={x[0]}>
-            <button onClick={() => setOpen(open === i ? -1 : i)}>
+            <button
+              aria-expanded={open === i}
+              onClick={() => setOpen(open === i ? -1 : i)}
+            >
               <span>{x[0]}</span>
-              <Icon name={open === i ? "close" : "plus"} />
+              <span className="faq-icon" aria-hidden="true" />
             </button>
             {open === i && <p>{x[1]}</p>}
           </div>

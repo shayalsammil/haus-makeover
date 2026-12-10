@@ -19,7 +19,11 @@ function Chat() {
   };
   return (
     <div className="chat">
-      <button className="chat-toggle" onClick={() => setOpen(!open)}>
+      <button
+        className="chat-toggle"
+        aria-label={open ? "Close chat" : "Ask Haus"}
+        onClick={() => setOpen(!open)}
+      >
         <Icon name={open ? "close" : "message"} />
         {!open && <span>Ask Haus</span>}
       </button>
