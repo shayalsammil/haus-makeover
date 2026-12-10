@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "../ui/Button";
 import Icon from "../ui/Icon";
 import Logo from "../ui/Logo";
@@ -19,7 +19,24 @@ function Header({
     ["about", "About"],
     ["resources", "Resources"],
   ];
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.classList.add("menu-open");
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.classList.remove("menu-open");
+    };
+  }, [open]);
+
   return (
+    <>
+    <div
+      className={open ? "menu-backdrop open" : "menu-backdrop"}
+      aria-hidden="true"
+      onClick={() => setOpen(false)}
+    />
     <header className="site-header">
       <div className="nav-shell">
         <button className="logo-button" onClick={() => go("home")}>
@@ -49,13 +66,15 @@ function Header({
         </nav>
         <button
           className="menu-button"
-          aria-label="Open menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
           <Icon name={open ? "close" : "menu"} size={22} />
         </button>
       </div>
     </header>
+    </>
   );
 }
 

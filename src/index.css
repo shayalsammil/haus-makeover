@@ -44,6 +44,7 @@ p { color: var(--body); line-height: 1.7; }
 .nav-links { display: flex; align-items: center; gap: 28px; }
 .nav-links > button:not(.btn) { border: 0; background: none; padding: 8px 0; font-size: 14px; cursor: pointer; position: relative; }
 .nav-links > button.active:after { content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 2px; background: var(--teal); }
+.menu-backdrop { display: none; }
 .menu-button { display: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); background: white; }
 
 .btn { min-height: 46px; border: 1px solid transparent; padding: 0 20px; display: inline-flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; font-weight: 700; font-size: 13px; letter-spacing: .01em; transition: .2s ease; }
@@ -388,6 +389,9 @@ td > button { border: 0; background: none; color: var(--teal); cursor: pointer; 
   .nav-links.open { display: flex; }
   .nav-links > button:not(.btn) { text-align: left; padding: 12px; }
   .menu-button { display: grid; }
+  .menu-backdrop { display: block; position: fixed; inset: 0; z-index: 35; background: rgb(0 0 0 / 0.15); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s; }
+  .menu-backdrop.open { opacity: 1; visibility: visible; }
+  body.menu-open { overflow: hidden; }
   .hero { grid-template-columns: 1fr; padding-block: 60px; gap: 35px; }
   .hero-copy h1 { font-size: 46px; }
   .button-row { flex-direction: column; align-items: stretch; }
