@@ -35,10 +35,6 @@ function Home({ go }: { go: (p: PublicPage) => void }) {
         </div>
         <div className="hero-visual">
           <Placeholder label="FEATURED PROPERTY — LIVING AREA" tall />
-          <div className="glass hero-caption">
-            <strong>Four-room HDB, Queenstown</strong>
-            <span>Styled for resale in 14 days</span>
-          </div>
         </div>
       </section>
       <section className="section shell">
@@ -78,7 +74,7 @@ function Home({ go }: { go: (p: PublicPage) => void }) {
           <div className="project-feature">
             <Placeholder label="BEFORE — HDB LIVING ROOM" />
             <Placeholder label="AFTER — STAGED LIVING ROOM" />
-            <div className="glass project-summary">
+            <div className="project-summary">
               <Badge>SAMPLE DATA</Badge>
               <h3>Four-room HDB refresh</h3>
               <p>
@@ -95,7 +91,7 @@ function Home({ go }: { go: (p: PublicPage) => void }) {
                   <dd>Makeover + staging</dd>
                 </div>
               </dl>
-              <Button onClick={() => go("properties")}>
+              <Button kind="light" onClick={() => go("properties")}>
                 View case study
               </Button>
             </div>
