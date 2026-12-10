@@ -59,6 +59,11 @@ p { color: var(--body); line-height: 1.7; }
 .btn-ghost { padding-inline: 0; color: var(--teal); background: transparent; }
 .btn-ghost:hover { text-decoration: underline; text-underline-offset: 4px; }
 .btn-light { background: white; color: var(--deep); }
+/* Squircle buttons: true superellipse corners where corner-shape is supported, rounded corners elsewhere */
+.btn, .menu-button, .chat-toggle, .modal-close, .filter-bar button, .suggestions button { border-radius: 12px; }
+@supports (corner-shape: squircle) {
+  .btn, .menu-button, .chat-toggle, .modal-close, .filter-bar button, .suggestions button { border-radius: 18px; corner-shape: squircle; }
+}
 .eyebrow { display: block; color: var(--teal); font-size: 13px; line-height: 1.5; letter-spacing: .04em; font-weight: 500; }
 .badge { display: inline-flex; padding: 4px 8px; background: var(--mist); color: var(--deep); font-size: 12px; letter-spacing: .02em; font-weight: 500; white-space: nowrap; }
 .badge-green { background: #e4f0e9; color: var(--success); }
@@ -225,7 +230,7 @@ footer .logo-name b, footer .eyebrow { color: var(--pale); }
 .footer-grid button:hover { color: var(--pale); text-decoration: underline; }
 .footer-bottom { margin-top: 55px; padding-block: 20px; border-top: 1px solid #ffffff21; display: flex; justify-content: space-between; color: var(--pale); font-size: 13px; }
 .chat { position: fixed; right: 22px; bottom: 22px; z-index: 60; }
-.chat-toggle { min-height: 52px; padding: 0 18px; border: 0; border-radius: 26px; background: var(--teal); color: white; display: flex; align-items: center; gap: 9px; box-shadow: 0 4px 14px #092c3430; cursor: pointer; font-weight: 500; }
+.chat-toggle { min-height: 52px; padding: 0 18px; border: 0; background: var(--teal); color: white; display: flex; align-items: center; gap: 9px; box-shadow: 0 4px 14px #092c3430; cursor: pointer; font-weight: 500; }
 .chat-panel { position: absolute; right: 0; bottom: 65px; width: 350px; background: white; box-shadow: 0 20px 60px #092c3445; border: 1px solid var(--line); }
 .chat-head { background: var(--deep); color: white; padding: 18px; display: flex; justify-content: space-between; }
 .chat-head strong { display: block; font-size: 13px; }
