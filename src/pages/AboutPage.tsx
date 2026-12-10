@@ -28,12 +28,10 @@ function AboutPage({ go }: { go: (p: PublicPage) => void }) {
           </p>
           <div className="values">
             <div>
-              <b>01</b>
               <h3>Clarity first</h3>
               <p>Straightforward recommendations and transparent scopes.</p>
             </div>
             <div>
-              <b>02</b>
               <h3>Value minded</h3>
               <p>
                 Spend where it supports the objective, not for its own sake.

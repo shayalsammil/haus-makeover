@@ -31,29 +31,9 @@ function Home({ go }: { go: (p: PublicPage) => void }) {
               Explore sample projects
             </Button>
           </div>
-          <div className="hero-note">
-            <span>01</span> Clear scope <i /> <span>02</span> Practical
-            decisions <i /> <span>03</span> Market-ready result
-          </div>
         </div>
         <div className="hero-visual">
           <Placeholder label="FEATURED PROPERTY — LIVING AREA" tall />
-          <div className="float-card">
-            <Label>Our approach</Label>
-            <strong>
-              Made ready.
-              <br />
-              Made valuable.
-            </strong>
-          </div>
-        </div>
-      </section>
-      <section className="trust-strip">
-        <div className="shell">
-          <span>FOR OWNERS</span>
-          <span>FOR INVESTORS</span>
-          <span>FOR AGENTS</span>
-          <span>ACROSS SINGAPORE</span>
         </div>
       </section>
       <section className="section shell">
@@ -68,14 +48,12 @@ function Home({ go }: { go: (p: PublicPage) => void }) {
           </Button>
         </div>
         <div className="service-grid">
-          {services.map((s, i) => (
+          {services.map((s) => (
             <button
               className="service-card"
               onClick={() => go("services")}
               key={s[0]}
             >
-              <span className="number">0{i + 1}</span>
-              <Icon name="building" size={26} />
               <h3>{s[0]}</h3>
               <p>{s[1]}</p>
               <span className="text-link">
@@ -133,7 +111,7 @@ function Home({ go }: { go: (p: PublicPage) => void }) {
             "Review & handover",
           ].map((x, i) => (
             <div className="step" key={x}>
-              <b>0{i + 1}</b>
+              <b>Step {i + 1}</b>
               <h3>{x}</h3>
               <p>
                 {
@@ -159,20 +137,11 @@ function Home({ go }: { go: (p: PublicPage) => void }) {
             </blockquote>
             <p>Sean Chua & Eve Tang, Co-founders</p>
           </div>
-          <div className="quote-stats">
-            <div>
-              <strong>01</strong>
-              <span>Objective-led planning</span>
-            </div>
-            <div>
-              <strong>02</strong>
-              <span>One accountable team</span>
-            </div>
-            <div>
-              <strong>03</strong>
-              <span>Transparent updates</span>
-            </div>
-          </div>
+          <ul className="quote-stats">
+            <li>Objective-led planning</li>
+            <li>One accountable team</li>
+            <li>Transparent updates</li>
+          </ul>
         </div>
       </section>
       <Faq go={go} />

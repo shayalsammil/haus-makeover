@@ -24,13 +24,12 @@ function ServicesPage({ go }: { go: (p: PublicPage) => void }) {
               onClick={() => setSelected(i)}
               key={x[0]}
             >
-              <span>0{i + 1}</span>
               {x[0]}
             </button>
           ))}
         </div>
         <div className="service-content">
-          <Label>Service 0{selected + 1}</Label>
+          <Label>Service</Label>
           <h2>{s[0]}</h2>
           <p className="lead">{s[1]}</p>
           <div className="detail-grid">
