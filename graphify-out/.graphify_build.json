@@ -1,0 +1,8 @@
+{
+  "excludes": [
+    ".agents",
+    ".agents/**",
+    ".claude",
+    ".claude/**"
+  ]
+}

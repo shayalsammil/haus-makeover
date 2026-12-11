@@ -7,6 +7,13 @@
       "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
+    "graphify": {
+      "commit": "10e7522ede1b4ddd1421bdc6c710988dfe9bc35a",
+      "computedHash": "ce20b594309504ad3f6dbf671f30755d6004e6619f0a2c7bf2ec57cb232876ba",
+      "skillPath": "graphify/SKILL.md",
+      "source": "Graphify-Labs/graphify",
+      "sourceType": "github"
+    },
     "vercel-cli-with-tokens": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "computedHash": "a294080c5464284c5ed06bde9e5bf0fb16981958600f4ae829eaab5d7f17d29a",
