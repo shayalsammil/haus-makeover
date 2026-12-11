@@ -33,7 +33,15 @@ function Faq() {
               <span>{x[0]}</span>
               <span className="faq-icon" aria-hidden="true" />
             </button>
-            {open === i && <p>{x[1]}</p>}
+            {/* Kept mounted so the height can transition (grid 0fr -> 1fr). */}
+            <div
+              className={open === i ? "faq-answer open" : "faq-answer"}
+              inert={open !== i}
+            >
+              <div>
+                <p>{x[1]}</p>
+              </div>
+            </div>
           </div>
         ))}
       </div>
