@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Badge from "../components/ui/Badge";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon";
@@ -17,7 +17,30 @@ function PropertiesPage() {
     "Rental Preparation",
   ];
   const [filter, setFilter] = useState("All");
-  const [selected, setSelected] = useState<number | null>(null);
+  // `selected` keeps the last case study's content on screen while the modal
+  // animates out; `open` drives the transition.
+  const [selected, setSelected] = useState(0);
+  const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const openCase = (i: number) => {
+    triggerRef.current = document.activeElement as HTMLElement | null;
+    setSelected(i);
+    setOpen(true);
+  };
+  const close = () => setOpen(false);
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.classList.add("modal-open");
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.classList.remove("modal-open");
+      triggerRef.current?.focus();
+    };
+  }, [open]);
   const projects = [
     ["HDB", "Four-room listing refresh", "Makeover", "Bukit Merah"],
     ["Condominium", "Vacant unit staging", "Staging", "River Valley"],
@@ -47,10 +70,10 @@ function PropertiesPage() {
           ))}
         </div>
         <div className="projects-grid">
-          {shown.map((p, i) => (
+          {shown.map((p) => (
             <button
               className="project-card"
-              onClick={() => setSelected(projects.indexOf(p))}
+              onClick={() => openCase(projects.indexOf(p))}
               key={p[1]}
             >
               <Placeholder
@@ -73,14 +96,28 @@ function PropertiesPage() {
           <div className="empty">No sample projects match this filter.</div>
         )}
       </section>
-      {selected !== null && (
-        <div className="modal-backdrop" onClick={() => setSelected(null)}>
-          <div className="modal wide" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelected(null)}>
+      <div
+        className={open ? "modal-backdrop open" : "modal-backdrop"}
+        onClick={close}
+        inert={!open}
+      >
+        <div
+          className="modal wide"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-title"
+          onClick={(e) => e.stopPropagation()}
+        >
+            <button
+              ref={closeRef}
+              className="modal-close"
+              aria-label="Close case study"
+              onClick={close}
+            >
               <Icon name="close" />
             </button>
             <Badge>SAMPLE DATA</Badge>
-            <h2>{projects[selected][1]}</h2>
+            <h2 id="case-title">{projects[selected][1]}</h2>
             <div className="before-after">
               <Placeholder label="BEFORE" />
               <Placeholder label="AFTER" />
@@ -111,10 +148,9 @@ function PropertiesPage() {
                 </p>
               </div>
             </div>
-            <Button onClick={() => setSelected(null)}>Close case study</Button>
-          </div>
+            <Button onClick={close}>Close case study</Button>
         </div>
-      )}
+      </div>
     </main>
   );
 }
