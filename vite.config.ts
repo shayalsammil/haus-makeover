@@ -1,15 +1,18 @@
-import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
+import { getProperties, type MongoEnv } from './server/properties'
 
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
+  // Loads .env for server-side use only; the browser only ever sees VITE_-prefixed vars.
+  const env = loadEnv(mode, process.cwd(), '')
 
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
@@ -20,6 +23,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
 react(),
       tailwindcss(),
+      propertiesApi(env),
       figmaSiteConfiguration(siteConfiguration),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
@@ -382,6 +386,38 @@ function figmaMakeKitPlugin(options: { storiesGlob: string | string[] }): Plugin
           res.end(await server.transformIndexHtml(url, HTML_BOOTSTRAP))
         } catch (err) {
           next(err as Error)
+        }
+      })
+    },
+  }
+}
+
+/**
+ * Dev-only API: GET /api/properties reads from MongoDB on the dev server, so the
+ * connection string in .env never reaches the browser. Production (GitHub Pages)
+ * has no server, so the page falls back to its sample data there.
+ */
+function propertiesApi(env: MongoEnv): Plugin {
+  return {
+    name: 'haus-properties-api',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/api/properties', async (req, res) => {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8')
+        res.setHeader('Cache-Control', 'no-store')
+        if (req.method !== 'GET') {
+          res.statusCode = 405
+          res.end(JSON.stringify({ error: 'Method not allowed' }))
+          return
+        }
+        try {
+          res.end(JSON.stringify(await getProperties(env)))
+        } catch (err) {
+          // Log the detail on the server; send the browser nothing sensitive.
+          const message = err instanceof Error ? err.message : String(err)
+          server.config.logger.error(`[api/properties] ${message.replace(/\/\/[^@]*@/, '//****@')}`)
+          res.statusCode = 500
+          res.end(JSON.stringify({ error: 'Could not load properties' }))
         }
       })
     },
