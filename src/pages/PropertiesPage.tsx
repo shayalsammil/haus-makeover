@@ -5,6 +5,36 @@ import Icon from "../components/ui/Icon";
 import Label from "../components/ui/Label";
 import PageHero from "../components/ui/PageHero";
 import Placeholder from "../components/ui/Placeholder";
+import { sampleProperties } from "../data/sampleProperties";
+import type { Property } from "../types";
+
+// "live": from MongoDB via /api/properties. "sample": no API reachable (the static
+// GitHub Pages build, or the database is down), so show the built-in examples.
+type Source = "loading" | "live" | "sample";
+
+function useProperties() {
+  const [state, setState] = useState<{ source: Source; items: Property[] }>({
+    source: "loading",
+    items: [],
+  });
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetch(`${import.meta.env.BASE_URL}api/properties`, { signal: ctrl.signal })
+      .then((r) => {
+        const json = r.headers.get("content-type")?.includes("application/json");
+        if (!r.ok || !json) throw new Error(`API unavailable (${r.status})`);
+        return r.json() as Promise<Property[]>;
+      })
+      .then((items) => setState({ source: "live", items }))
+      .catch((err) => {
+        if (ctrl.signal.aborted) return;
+        console.info("[properties] using sample data:", err.message);
+        setState({ source: "sample", items: sampleProperties });
+      });
+    return () => ctrl.abort();
+  }, []);
+  return state;
+}
 
 function PropertiesPage() {
   const filters = [
@@ -19,13 +49,15 @@ function PropertiesPage() {
   const [filter, setFilter] = useState("All");
   // `selected` keeps the last case study's content on screen while the modal
   // animates out; `open` drives the transition.
-  const [selected, setSelected] = useState(0);
+  const { source, items } = useProperties();
+  const isSample = source === "sample";
+  const [selected, setSelected] = useState<Property | null>(null);
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
-  const openCase = (i: number) => {
+  const openCase = (p: Property) => {
     triggerRef.current = document.activeElement as HTMLElement | null;
-    setSelected(i);
+    setSelected(p);
     setOpen(true);
   };
   const close = () => setOpen(false);
@@ -41,21 +73,27 @@ function PropertiesPage() {
       triggerRef.current?.focus();
     };
   }, [open]);
-  const projects = [
-    ["HDB", "Four-room listing refresh", "Makeover", "Bukit Merah"],
-    ["Condominium", "Vacant unit staging", "Staging", "River Valley"],
-    ["Landed", "Rental-ready reset", "Rental Preparation", "Serangoon Gardens"],
-    ["HDB", "Resale presentation", "Staging", "Queenstown"],
-    ["Condominium", "Investor makeover", "Makeover", "Novena"],
-    ["Landed", "Pre-listing refresh", "Makeover", "East Coast"],
-  ];
-  const shown = projects.filter((p) => filter === "All" || p.includes(filter));
+  const shown = items.filter(
+    (p) => filter === "All" || p.type === filter || p.service === filter,
+  );
+  const meta: [string, string | undefined][] = selected
+    ? [
+        ["Objective", selected.objective],
+        ["Work completed", selected.workCompleted],
+        ["Timeline", selected.timeline],
+        [isSample ? "Illustrative outcome" : "Outcome", selected.outcome],
+      ]
+    : [];
   return (
     <main>
       <PageHero
         label="Properties"
         title="Spaces prepared with purpose."
-        copy="Explore representative project scenarios. All examples and outcomes are clearly marked as sample data."
+        copy={
+          isSample
+            ? "Explore representative project scenarios. All examples and outcomes are clearly marked as sample data."
+            : "Explore properties we have prepared, staged and refreshed across Singapore."
+        }
       />
       <section className="section shell">
         <div className="filter-bar">
@@ -73,18 +111,16 @@ function PropertiesPage() {
           {shown.map((p) => (
             <button
               className="project-card"
-              onClick={() => openCase(projects.indexOf(p))}
-              key={p[1]}
+              onClick={() => openCase(p)}
+              key={p.id}
             >
               <Placeholder
-                label={`${p[0].toUpperCase()} — ${p[2].toUpperCase()}`}
+                label={`${p.type.toUpperCase()} — ${p.service.toUpperCase()}`}
               />
               <div>
-                <Badge>SAMPLE DATA</Badge>
-                <h3>{p[1]}</h3>
-                <p>
-                  {p[3]} · {p[0]}
-                </p>
+                {isSample ? <Badge>SAMPLE DATA</Badge> : <Badge>{p.service}</Badge>}
+                <h3>{p.title}</h3>
+                <p>{[p.area, p.type].filter(Boolean).join(" · ")}</p>
                 <span className="text-link">
                   View case study <Icon name="arrow" />
                 </span>
@@ -92,8 +128,17 @@ function PropertiesPage() {
             </button>
           ))}
         </div>
-        {shown.length === 0 && (
-          <div className="empty">No sample projects match this filter.</div>
+        {source === "loading" && (
+          <div className="empty" aria-live="polite">
+            Loading properties…
+          </div>
+        )}
+        {source !== "loading" && shown.length === 0 && (
+          <div className="empty">
+            {items.length === 0
+              ? "No properties have been added yet."
+              : "No properties match this filter."}
+          </div>
         )}
       </section>
       <div
@@ -116,37 +161,23 @@ function PropertiesPage() {
             >
               <Icon name="close" />
             </button>
-            <Badge>SAMPLE DATA</Badge>
-            <h2 id="case-title">{projects[selected][1]}</h2>
+            {isSample ? (
+              <Badge>SAMPLE DATA</Badge>
+            ) : (
+              selected && <Badge>{selected.service}</Badge>
+            )}
+            <h2 id="case-title">{selected?.title}</h2>
             <div className="before-after">
               <Placeholder label="BEFORE" />
               <Placeholder label="AFTER" />
             </div>
             <div className="case-meta">
-              <div>
-                <Label>Objective</Label>
-                <p>
-                  Improve visual consistency and prepare the home for a
-                  confident market launch.
-                </p>
-              </div>
-              <div>
-                <Label>Work completed</Label>
-                <p>
-                  Repairs, paint coordination, furniture staging and final
-                  styling.
-                </p>
-              </div>
-              <div>
-                <Label>Timeline</Label>
-                <p>14 working days — sample only.</p>
-              </div>
-              <div>
-                <Label>Illustrative outcome</Label>
-                <p>
-                  More listing enquiries in week one. Not a guaranteed result.
-                </p>
-              </div>
+              {meta.map(([label, value]) => (
+                <div key={label}>
+                  <Label>{label}</Label>
+                  <p>{value || "Not provided."}</p>
+                </div>
+              ))}
             </div>
             <Button onClick={close}>Close case study</Button>
         </div>
