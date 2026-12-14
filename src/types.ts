@@ -1,6 +1,6 @@
 export type PublicPage = "home" | "services" | "properties" | "about";
 
-/** A property as served by GET /api/properties (see server/properties.ts). */
+/** A property as served by GET /api/properties (see api/properties.ts). */
 export type Property = {
   id: string;
   title: string;

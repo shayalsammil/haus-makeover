@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
-import { getProperties, type MongoEnv } from './server/properties'
+import { getProperties, type MongoEnv } from './api/properties'
 
 
 // Vite config — https://vitejs.dev/config/

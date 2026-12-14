@@ -1,5 +1,8 @@
-// Server-only: reads properties from MongoDB. Never import this from src/ —
-// it needs the connection string, which must stay out of the browser bundle.
+// GET /api/properties — server-only. On Vercel this file is deployed as a
+// serverless function; in local dev, vite.config.ts serves the same code.
+// Never import this from src/: it needs the connection string, which must stay
+// out of the browser bundle. Keep imports here to packages and `import type`
+// only, so Vercel can run the file on its own.
 import { MongoClient, type Document } from "mongodb";
 import type { Property } from "../src/types";
 
@@ -66,4 +69,28 @@ export async function getProperties(env: MongoEnv): Promise<Property[]> {
     .limit(200)
     .toArray();
   return docs.map(toProperty);
+}
+
+/** Vercel function entry point (reads MONGODB_* from the project's environment variables). */
+export async function GET(request: Request): Promise<Response> {
+  try {
+    const items = await getProperties(process.env);
+    return Response.json(items, {
+      headers: {
+        // Cache at Vercel's edge for a minute, then serve stale while refreshing,
+        // so most visits don't wait on MongoDB.
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      },
+    });
+  } catch (err) {
+    // Log the detail (with any credentials masked); send the browser nothing sensitive.
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(
+      `[api/properties] ${request.method} failed: ${message.replace(/\/\/[^@]*@/, "//****@")}`,
+    );
+    return Response.json(
+      { error: "Could not load properties" },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
+    );
+  }
 }
