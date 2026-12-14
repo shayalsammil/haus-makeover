@@ -1,0 +1,13 @@
+# Weekly pull requests for outdated or vulnerable dependencies (OWASP A06).
+# Minor and patch updates are grouped into one PR; majors arrive separately so
+# they can be reviewed on their own. Vercel builds a preview for each PR.
+version: 2
+updates:
+  - package-ecosystem: npm # also reads pnpm-lock.yaml
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

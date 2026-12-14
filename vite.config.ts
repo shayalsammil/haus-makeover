@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
-import { getProperties, type MongoEnv } from './api/properties'
+import { handleProperties, type MongoEnv } from './api/properties'
 
 
 // Vite config — https://vitejs.dev/config/
@@ -393,32 +393,26 @@ function figmaMakeKitPlugin(options: { storiesGlob: string | string[] }): Plugin
 }
 
 /**
- * Dev-only API: GET /api/properties reads from MongoDB on the dev server, so the
- * connection string in .env never reaches the browser. Production (GitHub Pages)
- * has no server, so the page falls back to its sample data there.
+ * Dev-only API: serves GET /api/properties from the dev server using .env, so the
+ * connection string never reaches the browser. In production, Vercel runs
+ * api/properties.ts as a serverless function instead.
  */
 function propertiesApi(env: MongoEnv): Plugin {
   return {
     name: 'haus-properties-api',
     apply: 'serve',
     configureServer(server) {
+      // Runs the exact handler Vercel runs, so checks, headers and errors match production.
       server.middlewares.use('/api/properties', async (req, res) => {
-        res.setHeader('Content-Type', 'application/json; charset=utf-8')
-        res.setHeader('Cache-Control', 'no-store')
-        if (req.method !== 'GET') {
-          res.statusCode = 405
-          res.end(JSON.stringify({ error: 'Method not allowed' }))
-          return
-        }
-        try {
-          res.end(JSON.stringify(await getProperties(env)))
-        } catch (err) {
-          // Log the detail on the server; send the browser nothing sensitive.
-          const message = err instanceof Error ? err.message : String(err)
-          server.config.logger.error(`[api/properties] ${message.replace(/\/\/[^@]*@/, '//****@')}`)
-          res.statusCode = 500
-          res.end(JSON.stringify({ error: 'Could not load properties' }))
-        }
+        // connect strips the mount path from req.url; originalUrl keeps the query string.
+        const url = (req as { originalUrl?: string }).originalUrl ?? req.url ?? '/api/properties'
+        const response = await handleProperties(
+          new Request(new URL(url, 'http://localhost'), { method: req.method }),
+          env,
+        )
+        res.statusCode = response.status
+        response.headers.forEach((value, key) => res.setHeader(key, value))
+        res.end(req.method === 'HEAD' ? undefined : await response.text())
       })
     },
   }
